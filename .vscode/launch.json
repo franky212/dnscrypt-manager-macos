@@ -1,0 +1,44 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:DNSCryptManager-macOS}",
+            "name": "Debug DNSCryptManager-macOS",
+            "target": "DNSCryptManager-macOS",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug DNSCryptManager-macOS"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:DNSCryptManager-macOS}",
+            "name": "Release DNSCryptManager-macOS",
+            "target": "DNSCryptManager-macOS",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release DNSCryptManager-macOS"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:DNSCryptManager-macOS}",
+            "name": "Debug DNSCryptManager-macOS",
+            "target": "DNSCryptManager-macOS",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug DNSCryptManager-macOS"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:DNSCryptManager-macOS}",
+            "name": "Release DNSCryptManager-macOS",
+            "target": "DNSCryptManager-macOS",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release DNSCryptManager-macOS"
+        }
+    ]
+}
