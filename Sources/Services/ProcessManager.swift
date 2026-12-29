@@ -3,22 +3,35 @@ import Foundation
 final class ProcessManager {
 
     // Common locations for the dnscrypt-proxy executable
-    private let possiblePaths = [
-        "/Users/fdelaguila/Downloads/dnscrypt-proxy-macos_arm64-2.1.22/dnscrypt-proxy",
-        "/opt/homebrew/bin/dnscrypt-proxy",
-        "/usr/local/bin/dnscrypt-proxy",
-        "/opt/local/bin/dnscrypt-proxy",
+    private let candidates: [InstallationCandidate] = [
+        // Homebrew - Apple Silicon
+        .init("/opt/homebrew/sbin/dnscrypt-proxy", source: .homebrew),
+        .init("/opt/homebrew/opt/dnscrypt-proxy/sbin/dnscrypt-proxy", source: .homebrew),
+
+        // Homebrew - Intel
+        .init("/usr/local/sbin/dnscrypt-proxy", source: .homebrew),
+        .init("/usr/local/opt/dnscrypt-proxy/sbin/dnscrypt-proxy", source: .homebrew),
+
+        // MacPorts
+        .init("/opt/local/sbin/dnscrypt-proxy", source: .macPorts),
+        .init("/opt/local/bin/dnscrypt-proxy", source: .macPorts),
+
+        // Additional locations
+        .init("/opt/homebrew/bin/dnscrypt-proxy", source: .homebrew),
+        .init("/usr/local/bin/dnscrypt-proxy", source: .unknown),
     ]
 
     // Searches for an existing installation
     func detectInstallation() -> DNSCryptInstallation? {
         let fileManager = FileManager.default
 
-        for path in possiblePaths {
+        for candidate in candidates {
+            let path = candidate.executableURL.path
+
             if fileManager.isExecutableFile(atPath: path) {
                 return DNSCryptInstallation(
-                    executableURL: URL(fileURLWithPath: path),
-                    source: .unknown
+                    executableURL: candidate.executableURL,
+                    source: candidate.expectedSource
                 )
             }
         }

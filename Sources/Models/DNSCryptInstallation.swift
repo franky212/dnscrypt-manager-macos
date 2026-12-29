@@ -15,4 +15,8 @@ struct DNSCryptInstallation {
     var path: String {
         executableURL.path
     }
+
+    var isManaged: Bool {
+        source == .managed
+    }
 }
