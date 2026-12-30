@@ -8,7 +8,7 @@ struct ContentView: View {
         VStack(spacing: 20) {
             Text("DNSCrypt Manager").font(.largeTitle).bold()
 
-            if let installation = viewModel.installation {
+            if let installation = viewModel.selectedInstallation {
                 Label(
                     "Installation Found",
                     systemImage: "checkmark.circle.fill"
@@ -31,7 +31,7 @@ struct ContentView: View {
                     await viewModel.checkVersion()
                 }
             }
-            .disabled(!viewModel.isInstalled || viewModel.isLoading)
+            .disabled(viewModel.selectedInstallation == nil || viewModel.isLoading)
 
             if viewModel.isLoading {
                 ProgressView()

@@ -6,8 +6,7 @@ import Testing
 @Test func managedInstallationIsIdentifiedCorrectly() {
     // Arrange
     let installation = DNSCryptInstallation(
-        executableURL: URL(
-            filePath: "/example/dnscrypt-proxy"),
+        executableURL: URL(filePath: "/example/dnscrypt-proxy"),
         source: .managed
     )
 

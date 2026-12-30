@@ -21,9 +21,11 @@ final class ProcessManager {
         .init("/usr/local/bin/dnscrypt-proxy", source: .unknown),
     ]
 
-    // Searches for an existing installation
-    func detectInstallation() -> DNSCryptInstallation? {
+    // Searches for existing installations
+    func detectInstallations() -> [DNSCryptInstallation] {
         let fileManager = FileManager.default
+        var installations: [DNSCryptInstallation] = []
+        var seenURLs: Set<URL> = []
 
         for candidate in candidates {
             let resolvedURL = candidate.executableURL.resolvingSymlinksInPath()
@@ -45,13 +47,19 @@ final class ProcessManager {
                 continue
             }
 
-            return DNSCryptInstallation(
-                executableURL: candidate.executableURL,
-                source: candidate.expectedSource
+            guard seenURLs.insert(resolvedURL).inserted else {
+                continue
+            }
+
+            installations.append(
+                .init(
+                    executableURL: candidate.executableURL,
+                    source: candidate.expectedSource
+                )
             )
         }
 
-        return nil
+        return installations
     }
 }
 

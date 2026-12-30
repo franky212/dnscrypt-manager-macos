@@ -4,7 +4,8 @@ import Foundation
 @MainActor
 final class DashboardViewModel: ObservableObject {
 
-    @Published private(set) var installation: DNSCryptInstallation?
+    @Published private(set) var installations: [DNSCryptInstallation] = []
+    @Published private(set) var selectedInstallation: DNSCryptInstallation?
     @Published private(set) var version: String?
     @Published private(set) var errorMessage: String?
     @Published private(set) var isLoading = false
@@ -13,11 +14,19 @@ final class DashboardViewModel: ObservableObject {
     private let dnsCryptService = DNSCryptService()
 
     var isInstalled: Bool {
-        installation != nil
+        !installations.isEmpty
     }
 
     func checkInstallation() {
-        installation = processManager.detectInstallation()
+        let previousURL = selectedInstallation?.executableURL
+
+        installations = processManager.detectInstallations()
+
+        let matchingInstallation = installations.first { installation in
+            installation.executableURL == previousURL
+        }
+        selectedInstallation = matchingInstallation ?? installations.first
+
         version = nil
         errorMessage = nil
     }
@@ -28,8 +37,8 @@ final class DashboardViewModel: ObservableObject {
             return
         }
 
-        guard let installation = installation else {
-            errorMessage = "dnscrypt-proxy is not installed."
+        guard let installation = selectedInstallation else {
+            errorMessage = "No DNSCrypt installation is selected."
             return
         }
 
