@@ -26,14 +26,29 @@ final class ProcessManager {
         let fileManager = FileManager.default
 
         for candidate in candidates {
-            let path = candidate.executableURL.path
+            let resolvedURL = candidate.executableURL.resolvingSymlinksInPath()
+            let path = resolvedURL.path
 
-            if fileManager.isExecutableFile(atPath: path) {
-                return DNSCryptInstallation(
-                    executableURL: candidate.executableURL,
-                    source: candidate.expectedSource
+            guard
+                let values = try? resolvedURL.resourceValues(
+                    forKeys: [.isRegularFileKey]
                 )
+            else {
+                continue
             }
+
+            guard values.isRegularFile == true else {
+                continue
+            }
+
+            guard fileManager.isExecutableFile(atPath: path) else {
+                continue
+            }
+
+            return DNSCryptInstallation(
+                executableURL: candidate.executableURL,
+                source: candidate.expectedSource
+            )
         }
 
         return nil

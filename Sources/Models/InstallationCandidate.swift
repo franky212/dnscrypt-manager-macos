@@ -7,7 +7,7 @@ struct InstallationCandidate {
 
 extension InstallationCandidate {
     init(_ path: String, source: InstallationSource) {
-        self.executableURL = URL(fileURLWithPath: path)
+        self.executableURL = URL(filePath: path)
         self.expectedSource = source
     }
 }
